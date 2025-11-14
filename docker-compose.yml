@@ -13,13 +13,15 @@ services:
   nginx:
     image: nginx:alpine
     container_name: nginx
+    environment:
+      CERTBOT_DOMAIN: "----"
     ports:
       - "80:80"
       - "443:443"
     volumes:
       - ./nginx/conf.d:/etc/nginx/conf.d:ro
-      - ./nginx/certs/slavchik.space-0001/fullchain.pem:/etc/nginx/certs/fullchain.pem:ro
-      - ./nginx/certs/slavchik.space-0001/privkey.pem:/etc/nginx/certs/privkey.pem:ro
+      - /etc/letsencrypt/live/$CERTBOT_DOMAIN/fullchain.pem:/etc/nginx/certs/fullchain.pem:ro
+      - /etc/letsencrypt/live/$CERTBOT_DOMAIN/privkey.pem:/etc/nginx/certs/privkey.pem:ro
     depends_on:
       - xray
     networks:

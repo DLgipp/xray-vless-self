@@ -1,0 +1,23 @@
+version: '3'
+
+services:
+  certbot:
+    image: certbot/certbot
+    container_name: certbot
+    ports:
+      - 80:80
+    env_file:
+      - ../.env
+    volumes:
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    entrypoint: >
+      sh -c "certbot certonly --standalone --non-interactive --agree-tos
+      --email ${CERTBOT_EMAIL} -d ${CERTBOT_DOMAIN}
+      || echo 'Certbot failed or cert already exists'"
+
+volumes:
+  certbot-etc:
+
+networks:
+  shinobi-net:
+    driver: bridge
