@@ -6,7 +6,6 @@ services:
     container_name: xray
     volumes:
       - ./xray/config.json:/etc/xray/config.json:ro
-      - ./xray/log:/var/log/xray
     networks:
       - vpn_net
     restart: always
@@ -23,54 +22,6 @@ services:
       - ./nginx/certs/slavchik.space-0001/privkey.pem:/etc/nginx/certs/privkey.pem:ro
     depends_on:
       - xray
-    networks:
-      - vpn_net
-
-  prometheus:
-    image: prom/prometheus:latest
-    container_name: prometheus
-    volumes:
-      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-    ports:
-      - "9090:9090"
-    networks:
-      - vpn_net
-
-  grafana:
-    image: grafana/grafana:latest
-    container_name: grafana
-    environment:
-      - GF_SECURITY_ADMIN_PASSWORD=changeme
-    ports:
-      - "3000:3000"
-    volumes:
-      - ./monitoring/grafana:/var/lib/grafana
-      - ./grafana/data:/var/lib/grafana
-    depends_on:
-      - prometheus
-      - loki
-    networks:
-      - vpn_net
-
-  loki:
-    image: grafana/loki:2.8.2
-    container_name: loki
-    command: -config.file=/etc/loki/local-config.yaml
-    volumes:
-      - ./monitoring/loki-config.yaml:/etc/loki/local-config.yaml:ro
-      - ./loki/wal:/wal
-    ports:
-      - "3100:3100"
-    networks:
-      - vpn_net
-
-  promtail:
-    image: grafana/promtail:2.8.2
-    container_name: promtail
-    volumes:
-      - ./xray/log:/var/log/xray:ro
-      - ./monitoring/promtail-config.yaml:/etc/promtail/config.yaml:ro
-    command: -config.file=/etc/promtail/config.yaml
     networks:
       - vpn_net
 
