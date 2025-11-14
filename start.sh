@@ -1,7 +1,6 @@
 #!/bin/bash
 set -e
 
-read -p "Email certs: " CERTBOT_EMAIL
 read -p "Domain: " CERBOT_DOMAIN
 read- p "Кол-во ключей: " COUNT
 
@@ -11,7 +10,6 @@ if ! [[ "$COUNT" =~ ^[0-9]+$ ]]; then
 fi
 
 cat > "$ENV_FILE" <<EOF
-CERTBOT_EMAIL=$CERBOT_EMAIL
 CERTBOT_DOMAIN=$CERTBOT_DOMAIN
 COUNT=$COUNT
 
